@@ -4,15 +4,21 @@
 
 """Simple demo for the SSD1677 ePaper driver"""
 
+import sys
 import time
 
 import board
 import displayio
 import fourwire
+import supervisor
 
 import adafruit_ssd1677
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 # This pinout works on the Xteink X4 eReader
 spi = board.SPI()
